@@ -5,7 +5,11 @@ CS 441 project on visible spoilage in apples, bananas and oranges. The six label
 **Team start:** [December 13 handoff](HANDOFF.md) · [Validation report](reports/validation/README.md) · [Data card](docs/DATA_CARD.md)
 
 The primary study uses seed 441. Additional seeds measure stability.
-Independent test data still require human review. For analysis install
+The [independent evaluation](reports/independent/README.md) is complete.
+All five models used the same 293 reviewed web photos and their original
+validation-selected thresholds. Keep this split out of model selection.
+
+For analysis install
 requirements-analysis.txt in addition to platform-specific torch and
 torchvision. For collection also install requirements-collection.txt.
 

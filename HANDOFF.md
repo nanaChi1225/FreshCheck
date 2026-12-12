@@ -1,17 +1,15 @@
 # FreshCheck | December 13 handoff
 
-## Results available before review
+## Current status
 
-All five models, three-seed M4/M5 validation, locked thresholds and evaluation
-tools are complete. [Validation results](reports/validation/README.md) and
-[seed table](reports/validation/seeds.csv) are ready. Next: [human review and
-test freeze](HANDOFF.md#1-split-review-work-now). Independent test results
-are pending. Earlier progress entries are chronological snapshots.
+The [independent test](reports/independent/README.md) is complete.
+Use the frozen results for reporting. Do not tune or repeat review on this split.
+[Validation results](reports/validation/README.md) are available separately.
 
-**Start with human review. Do not retrain or tune on independent photos.**
-The five seed-441 models and decision thresholds are fixed. The test set
-is not frozen. There are 300 unverified web candidates and no confirmed
-independent results at this handoff.
+Use FreshCheck-final-results.zip for aggregate results. For authorized
+reproduction only, use FreshCheck-test-frozen.zip with FreshCheck-evaluation.zip
+in a clean checkout. FreshCheck-test.zip is an earlier draft. Review and
+freeze instructions below are historical.
 
 - [Validation tables, figures and limitations](reports/validation/README.md)
 - [Data card](docs/DATA_CARD.md) and [progress log](PROGRESS.md)

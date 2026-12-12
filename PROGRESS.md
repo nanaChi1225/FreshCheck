@@ -2,11 +2,22 @@
 
 ## Current status
 
-All five models, three-seed M4/M5 validation, locked thresholds and evaluation
-tools are complete. [Validation results](reports/validation/README.md) and
-[seed table](reports/validation/seeds.csv) are ready. Next: [human review and
-test freeze](HANDOFF.md#1-split-review-work-now). Independent test results
-are pending. Earlier progress entries are chronological snapshots.
+The [independent test](reports/independent/README.md) is complete.
+Use the frozen results for reporting. Do not tune or repeat review on this split.
+[Validation results](reports/validation/README.md) are available separately.
+
+## 2026-12-12 | Frozen independent evaluation
+
+The team confirmed non-ML provenance and internal course use. Of 300 web
+candidates, 293 were included, five excluded and two left pending.
+No retained hash flags within test or against the Kaggle inventory.
+Ran prepare_test.py audit and freeze, evaluate_locked.py preflight and
+--final on CPU (seed 441), then plot_results.py. Rechecked the lock,
+review hash, files and prediction metrics. M3 scored 240/293. M5 gained
+2.05 points over M4 (adjusted p = 0.286). No test-based tuning.
+Local run: results/independent-f85de14f4b3f4840a5a0b6b6cc75863e.
+Next, integrate findings into the report and verify submission links.
+Earlier entries are historical.
 
 ## 2026-12-12 | Phase 0 and Phase 1 complete
 
@@ -247,3 +258,40 @@ Remaining experiments require independent human-reviewed images:
 final M1–M5 comparison, domain gaps, test coverage and paired inference,
 subgroup and actual test-error analysis. Source and rights review, team
 contributions, course policy and submission checks remain open.
+
+## December 12 | Report draft
+
+- Filled the shared CS 441 template in a local Word copy. Exported a nine-page
+  PDF with Word and checked section breaks. Markdown contains the answer text.
+- See reports/FreshCheck-draft.docx and reports/FreshCheck-draft.pdf.
+  The original Google Doc is unchanged. Verify final test results, contribution
+  statements, private link access, AI disclosure and video URL before submitting.
+
+## Private review kits | December 12
+
+Prepared data/annotation-kits/FreshCheck-{Apple,Banana,Orange,All}.zip
+locally. Each includes START-HERE.txt and offline preview pages. Checked
+all 300 unique pending records, decoded every preview, checked JavaScript
+syntax and verified ZIP integrity. No public upload. Use only in approved
+review settings. Exports belong under data/reviews/ on the coordinator Mac.
+
+## December 12 | Human review imports
+
+Copied six original review CSVs into data/reviews/ without replacing images.
+All 300 unique IDs matched local file hashes. There are 293 confirmed
+records, five excluded and two pending (both spoiled-orange suggestions).
+The 298 non-pending records are in data/metadata/adjudication.csv. Each
+has one reviewer. See data/metadata/pending_reviews.csv for the remaining
+two, including ec5a255edeb3, near match to confirmed d3f95bf192.
+All 293 confirmed entries retain their suggested labels. Lighting and
+license are unknown for all 293, background unknown for 290. Review sources,
+permissions, exclusions and sampling before freeze. No final test run.
+
+## December 12 | Private draft archive
+
+Created data/FreshCheck-test.zip locally (83,509,470 bytes). Two-image
+packaging smoke passed. Verified archive CRC, six original review logs,
+and all 293 extracted images by SHA256 and decoding. Five excluded and two
+pending images omitted. test_draft.csv is a candidate inventory only.
+No freeze, final inference or upload. SHA256 of ZIP:
+b919671a40e3a4a6cb11e441bfe74947e508544f1715f91d07ce03b517a0f492

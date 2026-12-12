@@ -41,8 +41,10 @@ establishes the number of independent fruit instances.
 SHA256 and image URLs are preserved in local sidecars. 300 distinct source
 pages and image hosts. No exact duplicates. One near-match pair among the
 orange candidates and no flags against the Kaggle inventory at the chosen
-distance. All initial license fields are unknown. No human-confirmed test
-examples or test estimates were available at handoff. Do not distribute
+distance. All initial license fields are unknown. The team confirmed non-ML origin and internal course use for 293 photos.
+Five were excluded and two remained pending. The frozen test has 100 apples,
+96 bananas and 97 oranges. All had one review. No retained hash pairs were
+flagged. See the [test results](../reports/independent/README.md). Do not distribute
 unlicensed files, browser previews or personal data.
 
 Search results are a convenience sample subject to source, language,
@@ -54,10 +56,17 @@ Record group IDs for repeated fruits, related photos and shared sources.
 The link-only review sheets omit search-derived labels. Reviewers using
 the local HTML see suggestions. Document which review method was used.
 
-## Required update after review
+## Frozen test distribution and limitations
 
-Record actual inclusion and exclusion counts and reasons, reviewers,
-overlap, raw agreement, dispute resolution, class and source distributions,
-lighting, background and severity counts, group count, and any rights
-limitations. Report empty strata as unavailable. Publish only authorized
-content. Provide a working data card or access path under course rules.
+| Fruit | Fresh | Spoiled |
+|---|---:|---:|
+| Apple | 50 | 50 |
+| Banana | 50 | 46 |
+| Orange | 49 | 48 |
+
+All 293 images came from the web. Each was treated as a separate group.
+Single reviews prevent agreement estimates. The five exclusions had no
+specific reason recorded. Background was unknown for 290 photos, simple
+for two and cluttered for one. Lighting and severity were unknown throughout.
+Image licenses remain unknown. The internal course use confirmation does
+not authorize public redistribution.
