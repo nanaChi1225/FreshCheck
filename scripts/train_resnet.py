@@ -6,6 +6,7 @@ import json
 import os
 import platform
 import sys
+from time import perf_counter
 from pathlib import Path
 from uuid import uuid4
 
@@ -35,6 +36,8 @@ def run(args, variant):
     config = read_config("resnet.yaml")
     if not args.full:
         config.update(epochs=1, batch_size=6)
+    elif args.epochs is not None:
+        config["epochs"] = args.epochs
     if args.batch_size:
         config["batch_size"] = args.batch_size
     seed_all(args.seed)
@@ -70,9 +73,10 @@ def run(args, variant):
         before = {name:t.detach().cpu().clone() for name,t in model.state_dict().items()}
     best, best_epoch = -1., 0
     for epoch in range(1,config["epochs"]+1):
+        start = perf_counter()
         training_mode(model, variant)
         total = 0.
-        for x,y in train_loader:
+        for step,(x,y) in enumerate(train_loader,1):
             opt.zero_grad(set_to_none=True)
             with torch.autocast(device_type="cuda", enabled=amp):
                 loss = torch.nn.functional.cross_entropy(model(x.to(device)), y.to(device))
@@ -82,6 +86,9 @@ def run(args, variant):
             scaler.step(opt)
             scaler.update()
             total += loss.item()*len(x)
+            if step % 50 == 0:
+                print(f"Epoch {epoch} batch {step}/{len(train_loader)} after {perf_counter()-start:.1f}s", flush=True)
+        train_time = perf_counter()-start
         if not args.full:
             changed = {k for k,t in model.state_dict().items() if not torch.equal(before[k],t.cpu())}
             assert "fc.weight" in changed
@@ -91,7 +98,8 @@ def run(args, variant):
                 assert "conv1.weight" in changed
         preds = predict(model,val_loader,device,expected)
         score = evaluate(preds,expected)["macro_f1"]
-        log = dict(epoch=epoch, train_loss=total/len(train), val_macro_f1=score)
+        log = dict(epoch=epoch, train_loss=total/len(train), val_macro_f1=score,
+                   train_seconds=train_time, epoch_seconds=perf_counter()-start)
         with (out/"history.jsonl").open("a") as f:
             print(json.dumps(log),file=f)
         if args.full:
@@ -122,10 +130,13 @@ if __name__=="__main__":
     parser.add_argument("--device",default=DEFAULTS["device"])
     parser.add_argument("--seed",type=int,default=DEFAULTS["seed"])
     parser.add_argument("--batch-size",type=int)
+    parser.add_argument("--epochs",type=int,help="Override the epoch cap for a full split run")
     parser.add_argument("--workers",type=int,default=0)
     parser.add_argument("--full",action="store_true")
     parser.add_argument("--random-smoke",action="store_true")
     args = parser.parse_args()
+    if args.epochs is not None and (not args.full or args.epochs < 1):
+        parser.error("--epochs requires --full and a positive integer")
     if args.full and (not args.model or args.random_smoke):
         parser.error("Full training requires one model and ImageNet weights")
     for name in ([args.model] if args.model else ["M3","M4","M5"]):

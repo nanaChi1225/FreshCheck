@@ -1,5 +1,13 @@
 # FreshCheck progress
 
+## Current status
+
+All five models, three-seed M4/M5 validation, locked thresholds and evaluation
+tools are complete. [Validation results](reports/validation/README.md) and
+[seed table](reports/validation/seeds.csv) are ready. Next: [human review and
+test freeze](HANDOFF.md#1-split-review-work-now). Independent test results
+are pending. Earlier progress entries are chronological snapshots.
+
 ## 2026-12-12 | Phase 0 and Phase 1 complete
 
 - Reviewed AGENTS.md and the seven-page proposal. Initially no Git repo.
@@ -165,3 +173,77 @@ No API credentials detected in environment. No photos imported.
 Created private repository nanaChi1225/FreshCheck and connected origin.
 Initial checks passed (24 Python tests and Node review checks). Keep
 datasets, credentials, generated reviews, results and weights local.
+
+## Local M3 timing trial | 2026-12-12
+
+- Run M3-full-fa5ba0405d274b598c84aeb2d83343bd. Command: python scripts/train_resnet.py --device mps --model M3 --full --epochs 1 --workers 2
+- One epoch only, frozen ImageNet backbone, batch 32, seed 441. Training
+  31.37 s, epoch including validation 49.46 s, command 71.30 s including
+  reload and prediction verification. macOS time -l peak footprint
+  1,626,572,528 bytes (not total unified GPU memory).
+- Recomputed metrics from 2,176 validation CSV rows. Accuracy 96.7371%,
+  Macro-F1 0.967422, spoiled recall 99.1057%,
+  false fresh 11. 24 unit tests passed.
+- No independent test access, full schedule, M4 or M5 timing runs.
+
+## Full local MPS runs | 2026-12-12
+
+Ran python scripts/train_resnet.py --model MODEL --full --device mps --workers 2
+sequentially for M3, M4 and M5. Seed 441, batch 32, 15-epoch cap,
+patience 4, no AMP. All stopped early. Total recorded epoch time 1301.4 s
+including validation, excluding process setup and final reload.
+
+| Model | Run | Epochs | Best | Accuracy | Macro-F1 | Spoiled recall | False fresh |
+|---|---|---:|---:|---:|---:|---:|---:|
+| M3 | M3-full-4c449e77a8a740b4a09e26d84e1ebe04 | 11 | 7 | 98.35% | 0.9832 | 99.43% | 7 |
+| M4 | M4-full-4101cad5f43e4833a254fc30883f9cd9 | 5 | 1 | 99.08% | 0.9902 | 99.02% | 12 |
+| M5 | M5-full-b2f723b681a144bb94d6f41c8e89cd21 | 6 | 2 | 99.26% | 0.9922 | 99.27% | 9 |
+
+Each checkpoint reproduced its 2,176 validation predictions after reload.
+scripts/compare_validation.py verified the split, class order, best epochs
+and recomputed metrics across M1–M5. Output results/validation-e016e28b59344e159ccd6ca3c7134192.csv.
+M5 had four more correct six-class predictions than M4. Single-seed
+validation only. No significance or domain robustness claim. Independent
+test remains unused. Abstention threshold is still open.
+
+## December 12 handoff preparation
+
+- See HANDOFF.md for team tasks, private inputs and validation-only vs
+  final commands. Human labeling remains the critical dependency. The
+  candidate collection has no approved independent manifest. No model
+  has been evaluated on those photos.
+- User confirmed seed 441 as primary and at least 90% validation coverage.
+  Locked M1–M5 at 0.48, 0.53, 0.87, 0.97, 0.96 respectively. Threshold grid,
+  tie rules, report tables, figures and caveats in reports/validation/.
+- Validation paired accuracy differences with clustered inference:
+  M5 minus M2 +9.79 pp, M5 minus M4 +0.18 pp. The latter interval includes zero.
+  Seven M5 false-fresh errors survived rejection, all in one source group.
+  Inspected one actual image from each of the two implicated orange groups.
+- Isolation check: rebuilt all seed-441 report data from the private
+  evaluation ZIP in a temporary folder. Files matched byte for byte.
+  CPU deployment reproduced all five models on 12 validation examples.
+  Freeze and final-report logic tested using isolated unit fixtures only.
+- Additional M4 and M5 runs use 42 and 2026, with no changes to splits,
+  checkpoints selected for test, or abstention policy.
+
+## December 12 | Repeat runs complete
+
+All four additional MPS jobs exited successfully, using batch 32,
+two workers, 15 epochs maximum and patience four. Added runs took
+2,099.52 seconds of recorded epoch time including validation.
+All six runs passed scripts/seed_report.py checks for consistent settings,
+split, best epoch and recomputed metrics.
+
+| Model | Seed | Epochs | Best epoch | Accuracy | Macro-F1 |
+|---|---:|---:|---:|---:|---:|
+| M4 | 42 | 5 | 1 | 98.90% | 0.9873 |
+| M5 | 42 | 7 | 3 | 99.63% | 0.9956 |
+| M4 | 2026 | 7 | 3 | 99.31% | 0.9931 |
+| M5 | 2026 | 11 | 7 | 99.68% | 0.9962 |
+
+Across all three seeds, M4 accuracy was 99.10% ± 0.21 pp and M5
+99.53% ± 0.23 pp (sample SD). Full results in reports/validation/.
+Remaining experiments require independent human-reviewed images:
+final M1–M5 comparison, domain gaps, test coverage and paired inference,
+subgroup and actual test-error analysis. Source and rights review, team
+contributions, course policy and submission checks remain open.

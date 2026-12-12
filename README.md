@@ -2,6 +2,13 @@
 
 CS 441 project on visible spoilage in apples, bananas and oranges. The six labels describe appearance only. They cannot establish food safety.
 
+**Team start:** [December 13 handoff](HANDOFF.md) · [Validation report](reports/validation/README.md) · [Data card](docs/DATA_CARD.md)
+
+The primary study uses seed 441. Additional seeds measure stability.
+Independent test data still require human review. For analysis install
+requirements-analysis.txt in addition to platform-specific torch and
+torchvision. For collection also install requirements-collection.txt.
+
 ## Phase 1 setup
 
 Run commands from the repository root. Use Python 3.11. The current Mac
@@ -206,3 +213,40 @@ and occasional blur. Validation uses deterministic resizing and ImageNet
 normalization. Select by validation macro-F1 with patience 4, up to 15 epochs.
 Each run saves its best weights and verifies reloaded predictions. Only CUDA
 uses AMP. No final test input is accepted by the training split loader.
+
+### Verify validation runs
+
+Run the comparison with four explicit local run directories in this order:
+the shared SVM run, then one full run per CNN. Replace the example paths.
+
+```sh
+python scripts/compare_validation.py results/svm-full-ID results/M3-full-ID results/M4-full-ID results/M5-full-ID
+```
+
+The comparison verifies the manifest fingerprint, class order and saved
+metrics. It also checks the selected epoch against the validation history.
+The CSV epoch_seconds column sums training and validation durations across
+all epochs. Exclude the M3 timing trial from the full-schedule comparison.
+
+### Remaining evaluation tooling
+
+Run the primary analysis from existing artifacts with the handoff instructions.
+For training repeats use the exact original group split and the following
+command once per M4/M5 and 42/2026 combination after compute approval:
+
+```sh
+python scripts/train_resnet.py --device mps --full --model M4 --workers 2 --seed 42
+```
+
+Use `python scripts/seed_report.py` after all six M4/M5 runs exist locally.
+It checks consistent full-run settings, validation IDs, metrics and peak epochs.
+The summary uses the arithmetic mean and sample SD (denominator n−1).
+The primary evaluation archive deliberately excludes the additional seed
+checkpoints. The committed seed tables and histories are enough to inspect
+repeatability without running the additional training jobs.
+
+The reports use the explicit run names in scripts/validation_report.py.
+For a new experiment, set its own list of run names and use a new --out
+directory. Preserve the team's original policy file. The optional local
+`python scripts/pack_evaluation.py` command builds the image-free evaluation
+bundle from the primary runs and refuses to overwrite an existing archive.

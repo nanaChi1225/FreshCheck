@@ -1,0 +1,56 @@
+{
+  "seed": 441,
+  "labels": [
+    "fresh_apple",
+    "spoiled_apple",
+    "fresh_banana",
+    "spoiled_banana",
+    "fresh_orange",
+    "spoiled_orange"
+  ],
+  "minimum_coverage": 0.9,
+  "models": {
+    "M1": {
+      "run": "svm-full-db67007ee4dd45a79c707940df4c1d16",
+      "filename": "M1.joblib",
+      "sha256": "7b3fc2afe6d9f541c5685bbd56d5b33c0127c19a218be6c69cadccf88af0a76b",
+      "best_epoch": null,
+      "epochs": null,
+      "threshold": 0.48
+    },
+    "M2": {
+      "run": "svm-full-db67007ee4dd45a79c707940df4c1d16",
+      "filename": "M2.joblib",
+      "sha256": "b9da5af4e79f74d978d90df30789450bb03f493fdc7de26768f23a19b6dcb7e0",
+      "best_epoch": null,
+      "epochs": null,
+      "threshold": 0.53
+    },
+    "M3": {
+      "run": "M3-full-4c449e77a8a740b4a09e26d84e1ebe04",
+      "filename": "best.pt",
+      "sha256": "2bfa3418f9dc288bd91ddc1b3d4cd267b23b846fe21f64e5c2be68d334c76d3e",
+      "best_epoch": 7,
+      "epochs": 11,
+      "threshold": 0.87
+    },
+    "M4": {
+      "run": "M4-full-4101cad5f43e4833a254fc30883f9cd9",
+      "filename": "best.pt",
+      "sha256": "780ca1d973ab353a81b55cda6836f2d7b49bf4be283472bc8807e82eff1cc3c2",
+      "best_epoch": 1,
+      "epochs": 5,
+      "threshold": 0.97
+    },
+    "M5": {
+      "run": "M5-full-b2f723b681a144bb94d6f41c8e89cd21",
+      "filename": "best.pt",
+      "sha256": "b56ab46ec90e7d93b9cfdda86d6bdb9849e5eef7b4b06ae8eca157d4415785b4",
+      "best_epoch": 2,
+      "epochs": 6,
+      "threshold": 0.96
+    }
+  },
+  "rows_sha256": "3f24d8d34d75977bad7388800ef7484b1f28f98038c8b7979d73e9837f73d748",
+  "validation_summary_sha256": "43700516088a604088a6e9802a194f42b64291b899bb080fc15726d955de1518"
+}
