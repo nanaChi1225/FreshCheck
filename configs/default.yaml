@@ -1,0 +1,5 @@
+seed: 441
+device: auto
+data_dir: data
+results_dir: results
+checkpoint_dir: checkpoints

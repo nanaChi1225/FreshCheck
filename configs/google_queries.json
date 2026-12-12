@@ -1,0 +1,8 @@
+{
+  "fresh_apple": ["whole apple kitchen counter", "新鮮蘋果 桌上"],
+  "spoiled_apple": ["moldy apple at home", "蘋果 發霉 腐爛"],
+  "fresh_banana": ["whole yellow banana kitchen table", "新鮮香蕉 餐桌"],
+  "spoiled_banana": ["moldy whole banana -peel -bread", "香蕉 長霉 腐爛"],
+  "fresh_orange": ["whole orange fruit kitchen table -juice", "新鮮柳橙 桌上"],
+  "spoiled_orange": ["moldy whole orange fruit", "柳橙 發霉 腐爛"]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "query": "fresh apple whole on table",
+    "suggested_label": "fresh_apple",
+    "source_page_url": "https://growingfruit.org/t/katharine-apple/7645?page=2",
+    "image_url": "https://d55v7rs15ikf5.cloudfront.net/original/3X/1/e/1e9188ffc54971feb71b1f05a4c75235ed86229e.jpeg"
+  },
+  {
+    "query": "fresh apple whole on table",
+    "suggested_label": "fresh_apple",
+    "source_page_url": "https://www.ringodaigaku.com/play/music_o/singleblog55.html",
+    "image_url": "https://www.ringodaigaku.com/images/play/music_o/blog/ora55_1.jpg"
+  },
+  {
+    "query": "rotten apple mold",
+    "suggested_label": "spoiled_apple",
+    "source_page_url": "https://caretobedifferent.co.uk/skin-integrity-beware-the-danger-of-pressure-ulcers/",
+    "image_url": "https://caretobedifferent.co.uk/app/uploads/2026/01/shutterstock_320072024-1.jpg"
+  },
+  {
+    "query": "rotten apple mold",
+    "suggested_label": "spoiled_apple",
+    "source_page_url": "https://beta.iriisphytoprotection.qc.ca/fr/maladies-parasitaires/champignons/monilinia-fructicola-monilinia-laxa-monilinia-fructigena-1",
+    "image_url": "https://beta.iriisphytoprotection.qc.ca/sites/default/files/styles/carusel_hd_crop/public/2025-05/pommier_moni_poly_62578c_ad_lq.jpg?itok=yuiDNmdq"
+  },
+  {
+    "query": "fresh yellow banana fruit",
+    "suggested_label": "fresh_banana",
+    "source_page_url": "https://bestellen.vankekemfruit.nl/products/banaan-geel",
+    "image_url": "https://bestellen.vankekemfruit.nl/media/auto-auto/Banaan%20geel-68ca9527ee2bd.jpg"
+  },
+  {
+    "query": "fresh yellow banana fruit",
+    "suggested_label": "fresh_banana",
+    "source_page_url": "https://gogo.mn/r/xnq9g",
+    "image_url": "https://mgl.gogo.mn/newsn/images/ck/2015/09/24/3-104047-452941432.jpeg"
+  },
+  {
+    "query": "moldy rotten banana",
+    "suggested_label": "spoiled_banana",
+    "source_page_url": "https://forum.kvinneguiden.no/topic/1774914-banan-med-pels-bilder/",
+    "image_url": "https://forum.kvinneguiden.no/uploads/monthly_2024_06/20240606_121856.jpg.7565545f384cc1e59110e8d7bfe6b903.jpg"
+  },
+  {
+    "query": "moldy rotten banana",
+    "suggested_label": "spoiled_banana",
+    "source_page_url": "https://www.earth.com/earthpedia-articles/a-beginners-guide-to-mycology/",
+    "image_url": "https://cff2.earth.com/uploads/2021/05/19185648/35158892481_0f91121e43_c.jpg"
+  },
+  {
+    "query": "fresh whole orange fruit",
+    "suggested_label": "fresh_orange",
+    "source_page_url": "https://www.supermart.ng/products/orange-imported-x5",
+    "image_url": "https://www.supermart.ng/cdn/shop/files/spmt1055.jpg?v=1688840031&width=559"
+  },
+  {
+    "query": "fresh whole orange fruit",
+    "suggested_label": "fresh_orange",
+    "source_page_url": "https://freshtodommot.com/products/imported-oranges-pack-of-4",
+    "image_url": "https://freshtodommot.com/cdn/shop/products/oranges_8187090d-f4e7-4588-84dc-a86d8ef1f306.jpg?v=1757105387"
+  },
+  {
+    "query": "moldy rotten orange",
+    "suggested_label": "spoiled_orange",
+    "source_page_url": "https://www.oekoreich.com/medium/check-in-supermaerkten-hier-liegt-am-meisten-verfaultes-obst-und-gemuese",
+    "image_url": "https://oekoreich-test.s3.eu-central-1.amazonaws.com/SHA-256_2D7F0161DD3E8109DBB697ED5FAC897332FECE7A72918E2932EF0DAF44296C56.png"
+  },
+  {
+    "query": "moldy rotten orange",
+    "suggested_label": "spoiled_orange",
+    "source_page_url": "https://everythingisnotblackandwhite.com/blog/?p=7513",
+    "image_url": "https://everythingisnotblackandwhite.com/images/OrangeMold_IMG_2781.jpg"
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "query": "site:commons.wikimedia.org/wiki/File: red apple fruit jpg",
+    "names": [
+      "Picture_of_Red_Apple.jpg",
+      "Red_apple.jpg"
+    ]
+  },
+  {
+    "query": "site:commons.wikimedia.org/wiki/File: rotten apple jpg",
+    "names": [
+      "Rotten_apple.jpg",
+      "Rotten_Apple_01.jpg"
+    ]
+  },
+  {
+    "query": "site:commons.wikimedia.org/wiki/File: yellow bananas fruit jpg",
+    "names": [
+      "Fresh_-_yellow_bananas.jpg",
+      "Yellow_bananas.jpg"
+    ]
+  },
+  {
+    "query": "site:commons.wikimedia.org/wiki/File: rotten banana jpg",
+    "names": [
+      "Rotting_bananas_in_farm_.jpg",
+      "Black-banana.JPG"
+    ]
+  },
+  {
+    "query": "site:commons.wikimedia.org/wiki/File: orange fruit jpg",
+    "names": [
+      "Orange_fruit.jpg",
+      "Single_Orange_%28Fruit%29.jpg"
+    ]
+  },
+  {
+    "query": "site:commons.wikimedia.org/wiki/File: moldy orange jpg",
+    "names": [
+      "Rotten%2C_moldy_and_decaying_oranges.jpg",
+      "HK_Food_%E7%88%9B%E6%A9%99%E7%99%BC%E9%9C%89_Orange_peel_skin_changed_bad_Mold_01.JPG"
+    ]
+  }
+]

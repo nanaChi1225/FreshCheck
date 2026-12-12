@@ -1,0 +1,19 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env*
+*.pem
+credentials*.json
+kaggle.json
+data/
+results/
+checkpoints/
+*.pt
+*.pth
+.ipynb_checkpoints/
+CS 441 - Final Project Proposal.pdf
+/review.html
+/dataset/

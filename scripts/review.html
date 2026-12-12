@@ -1,0 +1,129 @@
+<!doctype html><meta charset=utf-8><title>FreshCheck review</title>
+<style>
+body{font:16px system-ui;margin:auto;max-width:1100px;padding:20px;background:#f5f6ef;color:#163b30}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+article,header{background:white;border-radius:12px;padding:14px}img{width:100%;height:250px;object-fit:contain}
+header{position:sticky;top:0}button,select,input{font:inherit;margin:5px;padding:6px}
+button{background:#174e40;color:white;border:0;border-radius:6px;cursor:pointer}a{color:#125846}
+article{overflow-wrap:anywhere}article[data-done=yes]{background:#d6f4dd}
+</style>
+<h1>FreshCheck · Candidate review</h1>
+<p>Inspect the photo and verify its origin. Normal ripening spots alone do not mean spoilage. Use Ambiguous when unsure. Fresh means no visible spoilage.</p>
+<details><summary>Review guide and optional photo context</summary>
+<p>Simple background means few distractions. Cluttered means competing objects or patterns. Normal lighting preserves surface details. Challenging lighting has glare, strong shadows or color casts. Use unknown when unsure. Check the original page for dataset mirrors, synthetic content, provenance and rights before use. Export before closing.</p></details>
+<details><summary>Google Images and manual imports</summary>
+<p>Pick a search below. Check the original website and usage rights. Save the original photo locally and paste its source details before importing it. Exclude ML datasets and uncertain origins.</p>
+<div id="links"></div>
+<select id="origin"><option value="google">Google Images</option><option value="self">Self-captured batch</option></select>
+<div id="web"><input id="result" type="url" size="38" placeholder="Optional Google Images result link"><span id="hint"></span><br><input id="query" placeholder="Search query"><input id="page" placeholder="Original page URL" type="url"><input id="url" placeholder="Direct image URL" type="url"><input id="license" placeholder="License or unknown"></div>
+<select id="batch"></select><input id="files" type=file accept="image/jpeg,image/png,image/webp" multiple>
+</details><header><input id="reviewer" placeholder="Reviewer ID"><button id="approve">Confirm checked photos</button><button id="save">Export review CSV</button>
+<span id="progress"></span> · Export before closing or refreshing.</header>
+<section id="grid"></section>
+<script>
+const [labels,items,seeds]=/*PAYLOAD*/;
+const el=id=>document.getElementById(id);
+const make=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+function link(text,url){
+ const a=make('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+}
+function mode(){
+ el('web').hidden=el('origin').value==='self';
+ el('files').multiple=el('web').hidden
+}
+function clearSource(){for(const id of ['page','url','license','result'])el(id).value='';el('hint').textContent=''}
+function original(value){
+ try{
+  const u=new URL(value);
+  return ['https:','http:'].includes(u.protocol)&&!/(^|[.])(google[.]com|google[.]com[.]tw|gstatic[.]com|kaggle[.]com|huggingface[.]co|roboflow[.]com)$/.test(u.hostname)
+ }catch{return false}
+}
+el('result').oninput=()=>{
+ const input=el('result').value.trim();
+ for(const id of ['page','url','license'])el(id).value='';
+ el('hint').textContent='Paste the two original URLs separately if the link lacks source details.';
+ try{
+  const result=new URL(input);
+  if(!['www.google.com','google.com','www.google.com.tw','google.com.tw'].includes(result.hostname))return;
+  const page=result.searchParams.get('imgrefurl'), image=result.searchParams.get('imgurl');
+  if(!original(page)||!original(image))return;
+  el('page').value=page;el('url').value=image;
+  el('hint').textContent='Check both URLs before importing.';
+ }catch{}
+};
+for(const [label,terms] of Object.entries(seeds)){
+ const p=make('p',label+' · ');
+ for(const term of terms){
+  const q=term+' -kaggle -dataset -roboflow -github -classification -illustration';
+  const a=link(term,'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q));
+  a.onclick=()=>{el('origin').value='google';mode();clearSource();el('query').value=q;el('batch').value=label};
+  p.append(a,' · ')
+ }
+ el('links').append(p)
+}
+function options(s){s.add(new Option('No suggestion',''));for(const l of labels)s.add(new Option(l,l))}
+options(el('batch'));
+el('origin').onchange=()=>{mode();clearSource();el('batch').value=''};mode();
+function count(){el('progress').textContent=items.filter(r=>r.status!=='pending').length+' / '+items.length+' reviewed'}
+const approvals=[];
+el('approve').onclick=()=>{for(const run of approvals)run()};
+function show(r){
+ const card=make('article',''), img=new Image(), s=make('select',''), status=make('p','');
+ img.src=r.preview;options(s);s.value=r.suggested_label;
+ const check=make('input','');check.type='checkbox';
+ const tick=make('label','');tick.append(check,'Photo, label and non-ML origin verified');
+ const confirm=make('button','Confirm'), ambiguous=make('button','Ambiguous'), skip=make('button','Exclude');
+ function mark(state){
+  r.status=state;r.label=state==='confirmed'?s.value:'';
+  card.dataset.done=state==='pending'?'no':'yes';
+  status.textContent=state+' '+r.label;count()
+ }
+ confirm.onclick=()=>{if(!check.checked||!s.value||!img.naturalWidth)return alert('Check the source, photo and label first.');mark('confirmed')};
+ approvals.push(()=>{if(r.status==='pending'&&check.checked&&s.value&&img.naturalWidth)confirm.onclick()});
+ ambiguous.onclick=()=>mark('ambiguous');skip.onclick=()=>mark('excluded');
+ s.onchange=check.onchange=()=>mark('pending');
+ card.append(img,r.source_page_url?link((r.filename||'Source')+' · '+r.license,r.source_page_url):r.filename,
+ make('p',[r.title,r.creator].filter(Boolean).join(' · ')),make('p','Suggested: '+(r.suggested_label||'none')),s,make('br',''),tick,make('br',''),confirm,ambiguous,skip,status);
+ if(r.provider==='builtin_image_search'){
+  const rights=make('input','');rights.placeholder='License after source review';
+  rights.onchange=()=>{r.license=rights.value.trim()||'unknown';check.checked=false;mark('pending')};
+  card.append(make('p','Image search · rights pending'),link('Original image',r.image_url),rights)
+ }
+ if(r.flag){
+  const warning=make('strong',r.flag+' · Check for shared origin before inclusion.');
+  card.append(warning)
+ }
+ const context=make('details','');context.append(make('summary','Photo context'));
+ for(const [field,values] of Object.entries({background:['simple','cluttered'],lighting:['normal','challenging']})){
+  const input=make('select','');r[field]=r[field]||'unknown';
+  for(const v of ['unknown',...values])input.add(new Option(v,v));
+  input.value=r[field];input.onchange=()=>{r[field]=input.value};
+  context.append(make('label',field),input)
+ }
+ card.append(context);el('grid').append(card);mark('pending')
+}
+items.forEach(show);count();
+el('files').onchange=async e=>{
+ const suggestion=el('batch').value, web=el('origin').value==='google';
+ const source=web?el('page').value.trim():'', image_url=web?el('url').value.trim():'';
+ const query=web?el('query').value.trim():'', license=web?el('license').value.trim():'';
+ if(web && (e.target.files.length!==1 || !original(source)||!original(image_url)||!query)){
+  e.target.value='';return alert('Enter the search query and original page and image URLs for one photo.')
+ }
+ for(const file of e.target.files){
+ const bytes=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+ const image_id=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+ if(items.some(r=>r.image_id===image_id))continue;
+ const r={image_id,filename:file.name,source_type:source?'web':'self',source_page_url:source,license:license||'unknown',query,image_url,provider:web?'google_images':'self',imported_at:new Date().toISOString(),suggested_label:suggestion,preview:URL.createObjectURL(file)};
+ items.push(r);show(r);if(web)clearSource()
+ }e.target.value='' };
+function csv(v){return '"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"'}
+el('save').onclick=()=>{
+ const reviewer=el('reviewer').value.trim();
+ if(!reviewer||!items.length)return alert('Add photos and a reviewer ID.');
+ const keys=['image_id','filename','source_type','source_page_url','image_url','license','query','provider','imported_at','retrieved_at','suggested_label','flag','background','lighting','status','label','reviewer'];
+ const rows=items.map(r=>keys.map(k=>csv(k==='reviewer'?reviewer:r[k])).join(','));
+ const a=make('a','');a.href=URL.createObjectURL(new Blob([[keys.join(','),...rows].join('\r\n')],{type:'text/csv'}));
+ a.download='review-'+reviewer+'-'+(location.pathname.split('/').pop()||'all').replace('.html','')+'.csv';a.click()
+};
+</script>

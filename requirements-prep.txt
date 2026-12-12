@@ -1,0 +1,4 @@
+-r requirements.txt
+Pillow==12.3.0
+scipy==1.17.1
+scikit-learn==1.9.0
